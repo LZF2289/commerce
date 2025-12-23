@@ -1,0 +1,143 @@
+Index: web/jsp/brand/product.jsp
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/web/jsp/brand/product.jsp b/web/jsp/brand/product.jsp
+--- a/web/jsp/brand/product.jsp	
++++ b/web/jsp/brand/product.jsp	(date 1736424255246)
+@@ -3,7 +3,6 @@
+ <html>
+ <head>
+     <title>商品管理</title>
+-    <script src="${pageContext.request.contextPath}/static/js/jquery-3.6.0.min.js"></script>
+     <link rel="stylesheet" href="${pageContext.request.contextPath}/static/css/common.css">
+     <style>
+         .product-form {
+@@ -90,19 +89,23 @@
+         // 加载商品列表
+         function loadProducts() {
+             console.log('开始加载商品列表...');
+-            $.ajax({
+-                url: '${pageContext.request.contextPath}/product/manage/list',
+-                type: 'GET',
+-                dataType: 'json',
+-                success: function(products) {
++            fetch(`${contextPath}/product/manage/list`)
++                .then(response => {
++                    if (!response.ok) {
++                        throw new Error('Network response was not ok');
++                    }
++                    return response.json();
++                })
++                .then(products => {
+                     console.log('获取到商品数据:', products);
+                     if (!Array.isArray(products)) {
+                         console.error('返回的数据不是数组:', products);
+                         return;
+                     }
+-                    var html = '';
+-                    products.forEach(function(product) {
+-                        html += '<div class="product-item">' +
++                    
++                    const productList = document.getElementById('productList');
++                    productList.innerHTML = products.map(product => 
++                        '<div class="product-item">' +
+                             '<img src="' + (product.image ? contextPath + '/' + product.image : contextPath + '/static/images/default-product.png') + '"' +
+                             ' class="product-image"' +
+                             ' alt="' + product.name + '">' +
+@@ -119,18 +122,13 @@
+                                 (product.status == 1 ? '下架' : '上架') +
+                                 '</button>' +
+                             '</div>' +
+-                        '</div>';
+-                    });
+-                    $('#productList').html(html);
+-                },
+-                error: function(xhr, status, error) {
+-                    console.error('加载商品列表失败');
+-                    console.error('状态:', status);
+-                    console.error('错误:', error);
+-                    console.error('响应:', xhr.responseText);
++                        '</div>'
++                    ).join('');
++                })
++                .catch(error => {
++                    console.error('加载商品列表失败:', error);
+                     alert('加载商品列表失败，请稍后重试');
+-                }
+-            });
++                });
+         }
+ 
+         // 显示添加表单
+@@ -267,7 +265,7 @@
+         }
+ 
+         // 页面加载完成后执行
+-        $(document).ready(function() {
++        document.addEventListener('DOMContentLoaded', function() {
+             console.log('页面加载完成，准备加载商品列表...');
+             loadProducts();
+         });
+Index: .cursorrules
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/.cursorrules b/.cursorrules
+--- a/.cursorrules	
++++ b/.cursorrules	(date 1736424255246)
+@@ -159,20 +159,38 @@
+ - brand.manufacturer_id -> manufacturer.id
+ 
+ #技术栈：
+-    JAVAEE
+-    MySQL
+-    JSP
+-    CSS
+-    JavaScript
+-    jQuery
+-    Servlet
+-    JSTL
+-    JDBC
+-    Tomcat
+-    IntelliJ
+-    IDEA
+-    Fastjson2
+-    可添加其他技术
++    后端：
++        JAVAEE
++        MySQL
++        Servlet
++        JDBC
++        Tomcat
++        Fastjson2
++    
++    前端：
++        JSP
++        JSTL
++        原生JavaScript
++        XMLHttpRequest (替代Fetch API)
++        原生DOM API (替代jQuery)
++        CSS
++    
++    开发工具：
++        IntelliJ IDEA
++
++    # 前端技术使用规范：
++    1. AJAX请求必须使用XMLHttpRequest
++    2. DOM操作必须使用原生API
++    3. 事件监听使用addEventListener
++    4. 避免使用第三方JavaScript库
++    5. 使用ES5语法确保兼容性
++
++    # JavaScript编码规范：
++    1. 变量声明使用var而不是let/const
++    2. 字符串拼接使用+而不是模板字符串
++    3. 回调函数使用function而不是箭头函数
++    4. 使用for循环替代forEach等数组方法
++    5. 错误处理使用try-catch
+ 
+ # 代码风格基本原则
+ 1. 保持简单直接

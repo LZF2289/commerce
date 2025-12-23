@@ -1,0 +1,50 @@
+### IntelliJ IDEA ###
+.idea/
+*.iml
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Java ###
+# 编译文件
+*.class
+
+# 日志文件
+*.log
+
+### Windows ###
+# Windows缩略图缓存
+Thumbs.db
+
+### Mac OS ###
+.DS_Store
+
+### JavaEE项目特定 ###
+# 编译输出目录
+build/
+classes/
+
+# Tomcat工作目录
+work/

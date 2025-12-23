@@ -1,0 +1,52 @@
+.account-container {
+    padding: 20px;
+}
+
+.nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.account-info {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.info-group {
+    margin: 15px 0;
+    display: flex;
+    align-items: center;
+}
+
+.info-label {
+    width: 120px;
+    color: #666;
+}
+
+.info-value {
+    flex: 1;
+}
+
+.edit-btn {
+    margin-left: 20px;
+}
+
+.wallet-section {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.balance {
+    font-size: 24px;
+    color: #409eff;
+    margin: 20px 0;
+} 
